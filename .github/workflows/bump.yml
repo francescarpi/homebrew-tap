@@ -1,0 +1,33 @@
+name: Bump casks
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [bump]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update versions and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/bump.sh
+
+      - name: Commit and push
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          changed="$(git diff --name-only | sed -n 's|^Casks/\(.*\)\.rb$|\1|p' | paste -sd ' ' -)"
+          git commit -am "Bump $changed"
+          git push
