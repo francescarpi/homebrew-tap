@@ -1,6 +1,6 @@
 cask "aftersight" do
-  version "0.10.0"
-  sha256 "61ae1f56d22f280aac67c555f8c757f271c3cbf64d902a2103aa790983ea997c"
+  version "0.11.0"
+  sha256 "c7c3dba116db8d6f00351d820a20892a412c0351d781a536a171c559cd4e8da3"
 
   url "https://github.com/francescarpi/aftersight/releases/download/v#{version}/AfterSight-#{version}-macos-arm64.zip"
   name "AfterSight"
