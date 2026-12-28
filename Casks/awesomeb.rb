@@ -1,6 +1,6 @@
 cask "awesomeb" do
-  version "0.33.0-alpha"
-  sha256 "174e70082e2b2e6c9c2b4fb45bdb3e072f8b8f4e7893533e356113e4ac011775"
+  version "0.34.0-alpha"
+  sha256 "126045ae8d239a5b0bb95810104e931d5374a034b6c19c1a6684ade3b0a6b76f"
 
   url "https://github.com/francescarpi/awesomeb/releases/download/v#{version}/AwesomeB-#{version}-arm64.dmg"
   name "AwesomeB"
